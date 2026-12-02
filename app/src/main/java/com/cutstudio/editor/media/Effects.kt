@@ -23,7 +23,7 @@ import androidx.media3.effect.HslAdjustment
 import androidx.media3.effect.RgbFilter
 import androidx.media3.effect.RgbMatrix
 import androidx.media3.effect.ScaleAndRotateTransformation
-import androidx.media3.effect.StaticOverlaySettings
+import androidx.media3.effect.OverlaySettings
 import androidx.media3.effect.TextOverlay
 import com.cutstudio.editor.model.Adjust
 import com.cutstudio.editor.model.Filter
@@ -89,8 +89,8 @@ class TimedTextOverlay(
     private val clock: ClipClock,
     private val startUs: Long,
     private val endUs: Long,
-    private val visible: StaticOverlaySettings,
-    private val hidden: StaticOverlaySettings,
+    private val visible: OverlaySettings,
+    private val hidden: OverlaySettings,
 ) : TextOverlay() {
     override fun getText(presentationTimeUs: Long): SpannableString = text
     override fun getOverlaySettings(presentationTimeUs: Long) =
@@ -103,8 +103,8 @@ class TimedBitmapOverlay(
     private val clock: ClipClock,
     private val startUs: Long,
     private val endUs: Long,
-    private val visible: StaticOverlaySettings,
-    private val hidden: StaticOverlaySettings,
+    private val visible: OverlaySettings,
+    private val hidden: OverlaySettings,
 ) : BitmapOverlay() {
     override fun getBitmap(presentationTimeUs: Long): Bitmap = bitmap
     override fun getOverlaySettings(presentationTimeUs: Long) =

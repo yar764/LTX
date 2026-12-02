@@ -19,7 +19,7 @@ import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.SpeedChangeEffect
-import androidx.media3.effect.StaticOverlaySettings
+import androidx.media3.effect.OverlaySettings
 import androidx.media3.effect.TextureOverlay
 import androidx.media3.transformer.Composition
 import androidx.media3.transformer.EditedMediaItem
@@ -165,13 +165,13 @@ class Exporter(private val context: Context) {
             val s = o.startMs * 1000
             val e = o.endMs * 1000
             if (e <= clipStartUs || s >= clipEndUs) continue
-            val visible = StaticOverlaySettings.Builder()
+            val visible = OverlaySettings.Builder()
                 // Overlay anchor: -1..1 with +y up; our model uses +y down.
                 .setBackgroundFrameAnchor(o.x, -o.y)
                 .setRotationDegrees(-o.rotation)
                 .setAlphaScale(o.opacity)
                 .build()
-            val hidden = StaticOverlaySettings.Builder().setAlphaScale(0f).build()
+            val hidden = OverlaySettings.Builder().setAlphaScale(0f).build()
             when (o.kind) {
                 OverlayKind.TEXT -> {
                     val text = EffectFactory.styledText(
