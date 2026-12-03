@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +15,14 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew && ./gradlew assembleRelease --stacktrace
+      - run: cp app/build/outputs/apk/release/*.apk CutStudio.apk
       - uses: actions/upload-artifact@v4
         with:
           name: CutStudio-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: CutStudio.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: cutstudio-v1.0.${{ github.run_number }}
+          name: CutStudio ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          files: CutStudio.apk
